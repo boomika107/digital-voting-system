@@ -1,0 +1,507 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Voter Dashboard | Digital Voting System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            color: #334155;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #173d67, #2563eb);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.10);
+        }
+
+        .header h1 {
+            margin: 0 0 10px;
+            font-size: 28px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #dbeafe;
+        }
+
+        h2 {
+            color: #173d67;
+            margin-top: 30px;
+        }
+
+        h3 {
+            color: #1e293b;
+        }
+
+        .card {
+            background: white;
+            padding: 23px;
+            margin: 18px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+        }
+
+        .profile-card {
+            border-left: 5px solid #2563eb;
+        }
+
+        .profile-card p {
+            line-height: 1.8;
+        }
+
+        .section-heading {
+            margin-top: 38px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #dbeafe;
+        }
+
+        .notification-section {
+            margin-top: 25px;
+        }
+
+        .notification-card {
+            background: white;
+            padding: 20px;
+            margin: 14px 0;
+            border-left: 5px solid #2563eb;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .notification-upcoming {
+            border-left-color: #d97706;
+        }
+
+        .notification-active {
+            border-left-color: #15803d;
+        }
+
+        .notification-closed {
+            border-left-color: #64748b;
+        }
+
+        .notification-status {
+            font-weight: bold;
+        }
+
+        .candidate-photo {
+            width: 145px;
+            height: 145px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 3px solid #e2e8f0;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .results-link,
+        .history-link {
+            display: inline-block;
+            padding: 12px 20px;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .results-link {
+            background: #15803d;
+        }
+
+        .results-link:hover {
+            background: #166534;
+        }
+
+        .history-link {
+            background: #2563eb;
+        }
+
+        .history-link:hover {
+            background: #1d4ed8;
+        }
+
+        .completed-status {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .message {
+            background: #e0f2fe;
+            color: #075985;
+            padding: 13px;
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+
+        .already-voted {
+            background: #dcfce7;
+            color: #166534;
+            padding: 13px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .logout {
+            display: inline-block;
+            margin: 20px 0 0 12px;
+            padding: 12px 20px;
+            background: #fee2e2;
+            color: #b91c1c;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .logout:hover {
+            background: #fecaca;
+        }
+
+        .empty-message {
+            background: white;
+            padding: 18px;
+            border-radius: 9px;
+            color: #64748b;
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+            padding: 25px 0 10px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 23px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .card {
+                padding: 17px;
+            }
+
+            .candidate-photo {
+                width: 120px;
+                height: 120px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🗳️ Digital Voting System</h1>
+        <p>Voter Dashboard | Welcome, {{ request.user.username }}!</p>
+    </div>
+
+    {% for message in messages %}
+        <p class="message">{{ message }}</p>
+    {% endfor %}
+
+    <!-- Voter Information -->
+
+    <div class="card profile-card">
+
+        <h2>Voter Information</h2>
+
+        <p><strong>Username:</strong> {{ request.user.username }}</p>
+
+        <p><strong>Your Voter ID:</strong> {{ voter.voter_id }}</p>
+
+        <p><strong>Eligibility:</strong> Approved</p>
+
+    </div>
+
+    <!-- Election Notifications -->
+
+    <div class="notification-section">
+
+        <h2 class="section-heading">Election Notifications</h2>
+
+        {% for election in election_notifications %}
+
+            <div class="notification-card">
+
+                <h3>{{ election.title }}</h3>
+
+                {% if election.status == "ACTIVE" %}
+
+                    {% if election.start_date > current_time %}
+
+                        <p class="notification-status notification-upcoming">
+                            Upcoming Election
+                        </p>
+
+                    {% elif election.end_date >= current_time %}
+
+                        <p class="notification-status notification-active">
+                            Election is currently active. You can vote now!
+                        </p>
+
+                    {% else %}
+
+                        <p class="notification-status notification-closed">
+                            Election voting period has ended.
+                        </p>
+
+                    {% endif %}
+
+                {% elif election.status == "CLOSED" %}
+
+                    <p class="notification-status notification-closed">
+                        Election has been closed.
+                    </p>
+
+                {% endif %}
+
+                <p>
+                    <strong>Starts:</strong>
+                    {{ election.start_date|date:"d-m-Y H:i" }}
+                </p>
+
+                <p>
+                    <strong>Ends:</strong>
+                    {{ election.end_date|date:"d-m-Y H:i" }}
+                </p>
+
+            </div>
+
+        {% empty %}
+
+            <p class="empty-message">No election notifications available.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Upcoming Elections -->
+
+    <h2 class="section-heading">Upcoming Elections</h2>
+
+    {% for election in upcoming_elections %}
+
+        <div class="card">
+
+            <h3>{{ election.title }}</h3>
+
+            <p>{{ election.description }}</p>
+
+            <p>
+                <strong>Starts:</strong>
+                {{ election.start_date|date:"d-m-Y H:i" }}
+            </p>
+
+            <p>
+                <strong>Ends:</strong>
+                {{ election.end_date|date:"d-m-Y H:i" }}
+            </p>
+
+            <p><strong>Status:</strong> Upcoming</p>
+
+        </div>
+
+    {% empty %}
+
+        <p class="empty-message">No upcoming elections.</p>
+
+    {% endfor %}
+
+    <!-- Completed Elections -->
+
+    <h2 class="section-heading">Completed Elections & Results</h2>
+
+    {% for election in closed_elections %}
+
+        <div class="card">
+
+            <h3>{{ election.title }}</h3>
+
+            <p>{{ election.description }}</p>
+
+            <p class="completed-status">
+                Status: Completed
+            </p>
+
+            <a
+                class="results-link"
+                href="{% url 'voting:election_results' election.id %}"
+            >
+                View Election Results
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p class="empty-message">No completed elections available.</p>
+
+    {% endfor %}
+
+    <!-- Available Elections -->
+
+    <h2 class="section-heading">Available Elections</h2>
+
+    {% regroup candidates by election as election_groups %}
+
+    {% for group in election_groups %}
+
+        <div class="card">
+
+            <h2>{{ group.grouper.title }}</h2>
+
+            <p>{{ group.grouper.description }}</p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ group.grouper.get_status_display }}
+            </p>
+
+            <p>
+                <strong>Start Date:</strong>
+                {{ group.grouper.start_date|date:"d-m-Y H:i" }}
+            </p>
+
+            <p>
+                <strong>End Date:</strong>
+                {{ group.grouper.end_date|date:"d-m-Y H:i" }}
+            </p>
+
+            {% if group.grouper.id in voted_election_ids %}
+
+                <p class="already-voted">
+                    You have already voted in this election!
+                </p>
+
+            {% else %}
+
+                {% for candidate in group.list %}
+
+                    <div class="card">
+
+                        {% if candidate.profile_photo %}
+
+                            <img
+                                src="{{ candidate.profile_photo.url }}"
+                                alt="{{ candidate.name }}"
+                                class="candidate-photo"
+                            >
+
+                        {% else %}
+
+                            <p>No profile photo available.</p>
+
+                        {% endif %}
+
+                        <h3>{{ candidate.name }}</h3>
+
+                        <p>
+                            <strong>Party:</strong>
+                            {{ candidate.party_name }}
+                        </p>
+
+                        <p>
+                            <strong>Position:</strong>
+                            {{ candidate.position }}
+                        </p>
+
+                        <p>{{ candidate.description }}</p>
+
+                        <form
+                            method="POST"
+                            action="{% url 'voting:cast_vote' candidate.id %}"
+                        >
+
+                            {% csrf_token %}
+
+                            <button type="submit">
+                                Vote for {{ candidate.name }}
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        </div>
+
+    {% empty %}
+
+        <p class="empty-message">
+            No active elections are currently available.
+        </p>
+
+    {% endfor %}
+
+    <!-- Voting History -->
+
+    <a class="history-link" href="{% url 'accounts:voting_history' %}">
+        View My Voting History
+    </a>
+
+    <!-- Logout -->
+
+    <a class="logout" href="{% url 'accounts:logout' %}">
+        Logout
+    </a>
+
+    <div class="footer">
+        Digital Voting System | Secure and Transparent Voting
+    </div>
+
+</div>
+
+</body>
+</html>

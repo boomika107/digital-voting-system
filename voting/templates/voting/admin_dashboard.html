@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Digital Voting System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            color: #1e293b;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #172554, #2563eb);
+            color: white;
+            padding: 28px 5%;
+        }
+
+        .header h1 {
+            margin: 0 0 10px;
+            font-size: 27px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #dbeafe;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 25px 5%;
+        }
+
+        .section-title {
+            margin: 30px 0 16px;
+            font-size: 20px;
+            color: #1e293b;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 23px;
+            border-radius: 13px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.09);
+        }
+
+        .card h3 {
+            color: #64748b;
+            font-size: 14px;
+            margin: 0 0 15px;
+            font-weight: 600;
+        }
+
+        .number {
+            font-size: 34px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .links a {
+            display: inline-block;
+            padding: 12px 18px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .links a:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .management-section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 18px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .management-section .section-title {
+            margin: 0 0 16px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 23px 5%;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .container {
+                padding: 15px 5%;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .links {
+                flex-direction: column;
+            }
+
+            .links a {
+                text-align: center;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Digital Voting System</h1>
+        <p>Admin Dashboard | Welcome, {{ request.user.username }}!</p>
+    </header>
+
+    <main class="container">
+
+        <h2 class="section-title">Voter Analytics</h2>
+
+        <div class="dashboard">
+            <div class="card">
+                <h3>Total Registered Voters</h3>
+                <div class="number">{{ total_voters }}</div>
+            </div>
+
+            <div class="card">
+                <h3>Approved Voters</h3>
+                <div class="number">{{ approved_voters }}</div>
+            </div>
+
+            <div class="card">
+                <h3>Pending Voters</h3>
+                <div class="number">{{ pending_voters }}</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Election Analytics</h2>
+
+        <div class="dashboard">
+            <div class="card">
+                <h3>Total Elections</h3>
+                <div class="number">{{ total_elections }}</div>
+            </div>
+
+            <div class="card">
+                <h3>Active Elections</h3>
+                <div class="number">{{ active_elections }}</div>
+            </div>
+
+            <div class="card">
+                <h3>Closed Elections</h3>
+                <div class="number">{{ closed_elections }}</div>
+            </div>
+
+            <div class="card">
+                <h3>Total Candidates</h3>
+                <div class="number">{{ total_candidates }}</div>
+            </div>
+
+            <div class="card">
+                <h3>Total Votes</h3>
+                <div class="number">{{ total_votes }}</div>
+            </div>
+        </div>
+
+        <section class="management-section">
+            <h2 class="section-title">Voter Management</h2>
+            <div class="links">
+                <a href="/voting/manage-voters/">Manage Voters</a>
+            </div>
+        </section>
+
+        <section class="management-section">
+            <h2 class="section-title">Election Management</h2>
+            <div class="links">
+                <a href="/voting/manage-elections/">Manage Elections</a>
+                <a href="/admin/voting/election/add/">Create New Election</a>
+            </div>
+        </section>
+
+        <section class="management-section">
+            <h2 class="section-title">AI Monitoring</h2>
+            <div class="links">
+                <a href="{% url 'voting:ai_anomaly_dashboard' %}">
+                    AI Anomaly Detection
+                </a>
+            </div>
+        </section>
+
+        <section class="management-section">
+            <h2 class="section-title">System Activity</h2>
+            <div class="links">
+                <a href="{% url 'voting:audit_logs' %}">
+                    View Audit Logs
+                </a>
+            </div>
+        </section>
+
+        <section class="management-section">
+            <h2 class="section-title">System Management</h2>
+            <div class="links">
+                <a href="/admin/">Django Admin Panel</a>
+                <a href="/accounts/login/">Voter Login</a>
+                <a href="/accounts/register/">Voter Registration</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        Digital Voting System | Secure Administration Portal
+    </footer>
+
+</body>
+</html>

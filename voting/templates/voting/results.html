@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Results | Digital Voting System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px 15px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1e40af);
+            color: white;
+            padding: 35px 25px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 8px 20px #0f172a20;
+        }
+
+        .header h1 {
+            margin: 0 0 10px;
+            font-size: 28px;
+        }
+
+        .header h2 {
+            margin: 0 0 15px;
+            font-size: 22px;
+            color: #bfdbfe;
+        }
+
+        .header h3 {
+            margin: 12px 0;
+            font-size: 21px;
+        }
+
+        .header p {
+            color: #dbeafe;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .summary {
+            background: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 4px 12px #0000000d;
+        }
+
+        .summary p {
+            color: #64748b;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .summary h2 {
+            color: #2563eb;
+            font-size: 42px;
+            margin: 12px 0 0;
+        }
+
+        .section-title {
+            margin: 30px 0 18px;
+            font-size: 23px;
+        }
+
+        .candidate-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px #0000000d;
+            border: 1px solid #e2e8f0;
+        }
+
+        .candidate-info {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .candidate-photo {
+            width: 115px;
+            height: 115px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 3px solid #dbeafe;
+        }
+
+        .candidate-details {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .candidate-details h3 {
+            margin: 0 0 12px;
+            color: #0f172a;
+            font-size: 21px;
+        }
+
+        .candidate-details p {
+            color: #64748b;
+            margin: 7px 0;
+            line-height: 1.5;
+        }
+
+        .candidate-card hr {
+            border: 0;
+            border-top: 1px solid #e2e8f0;
+            margin: 22px 0;
+        }
+
+        .vote-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .vote-count {
+            color: #475569;
+            font-weight: bold;
+        }
+
+        .percentage {
+            color: #2563eb;
+            font-size: 22px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .progress-background {
+            background: #e2e8f0;
+            height: 15px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #2563eb, #38bdf8);
+            height: 100%;
+            border-radius: 20px;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 14px;
+            text-align: center;
+            color: #64748b;
+            box-shadow: 0 4px 12px #0000000d;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: #1e293b;
+            color: white;
+            padding: 13px 24px;
+            text-decoration: none;
+            border-radius: 9px;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .back-button:hover {
+            background: #334155;
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px 12px;
+            }
+
+            .header {
+                padding: 25px 15px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .candidate-card {
+                padding: 18px;
+            }
+
+            .candidate-info {
+                gap: 15px;
+            }
+
+            .candidate-photo {
+                width: 90px;
+                height: 90px;
+            }
+
+            .summary h2 {
+                font-size: 34px;
+            }
+
+            .vote-info {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Digital Voting System</h1>
+        <h2>Election Results</h2>
+        <h3>{{ election.title }}</h3>
+        <p>{{ election.description }}</p>
+    </div>
+
+    <div class="summary">
+        <p>Total Votes Recorded</p>
+        <h2>{{ total_votes }}</h2>
+    </div>
+
+    <h2 class="section-title">Candidate Results</h2>
+
+    {% for result in results %}
+
+        <div class="candidate-card">
+
+            <div class="candidate-info">
+
+                {% if result.candidate.profile_photo %}
+                    <img
+                        src="{{ result.candidate.profile_photo.url }}"
+                        alt="{{ result.candidate.name }}"
+                        class="candidate-photo"
+                    >
+                {% endif %}
+
+                <div class="candidate-details">
+                    <h3>{{ result.candidate.name }}</h3>
+                    <p><strong>Party:</strong> {{ result.candidate.party_name }}</p>
+                    <p><strong>Position:</strong> {{ result.candidate.position }}</p>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="vote-info">
+                <p class="vote-count">
+                    Votes Received: {{ result.vote_count }}
+                </p>
+
+                <p class="percentage">
+                    {{ result.percentage }}%
+                </p>
+            </div>
+
+            <div class="progress-background">
+                <div
+                    class="progress-bar"
+                    style="width: {{ result.percentage }}%;"
+                ></div>
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty">
+            <h3>No Candidate Results</h3>
+            <p>No candidates found for this election.</p>
+        </div>
+
+    {% endfor %}
+
+    <a href="{% url 'accounts:voter_dashboard' %}" class="back-button">
+        Back to Dashboard
+    </a>
+
+    <div class="footer">
+        Digital Voting System | Secure and Transparent Elections
+    </div>
+
+</div>
+
+</body>
+</html>

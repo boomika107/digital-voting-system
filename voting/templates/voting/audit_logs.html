@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Logs | Digital Voting System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #172554, #2563eb);
+            color: white;
+            padding: 27px;
+            border-radius: 13px;
+        }
+
+        .header h1 {
+            margin: 0 0 9px;
+            font-size: 27px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #dbeafe;
+            line-height: 1.5;
+        }
+
+        .table-card {
+            background: white;
+            margin-top: 24px;
+            padding: 22px;
+            border-radius: 13px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+
+        .table-card h2 {
+            margin: 0 0 18px;
+            font-size: 19px;
+            color: #1e293b;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+            vertical-align: top;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e40af;
+            font-weight: 700;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .action {
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .username {
+            font-weight: 600;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #64748b;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 18px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            background: #1d4ed8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px 10px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 21px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .table-card {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <h1>System Audit Logs</h1>
+        <p>Monitor and review recorded activities in the Digital Voting System.</p>
+    </header>
+
+    <section class="table-card">
+
+        <h2>Activity Records</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Action</th>
+                        <th>Description</th>
+                        <th>IP Address</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td class="username">
+                            {% if log.user %}
+                                {{ log.user.username }}
+                            {% else %}
+                                System / Unknown
+                            {% endif %}
+                        </td>
+
+                        <td class="action">
+                            {{ log.action }}
+                        </td>
+
+                        <td>
+                            {{ log.description|default:"No description" }}
+                        </td>
+
+                        <td>
+                            {{ log.ip_address|default:"Not available" }}
+                        </td>
+
+                        <td>
+                            {{ log.timestamp|date:"d M Y, h:i A" }}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="empty">
+                            No audit activities recorded yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <a href="{% url 'voting:admin_dashboard' %}" class="back-link">
+        ← Back to Admin Dashboard
+    </a>
+
+    <footer>
+        Digital Voting System | System Activity Monitoring
+    </footer>
+
+</div>
+
+</body>
+</html>

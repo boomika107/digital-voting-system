@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Voting History | Digital Voting System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px 15px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1e40af);
+            color: white;
+            padding: 30px 25px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 8px 20px #0f172a20;
+        }
+
+        .header h1 {
+            margin: 0 0 10px;
+            font-size: 28px;
+        }
+
+        .header p {
+            color: #dbeafe;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .history-section {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px #0000000d;
+        }
+
+        .section-title {
+            margin: 0 0 20px;
+            font-size: 22px;
+            color: #0f172a;
+        }
+
+        .record {
+            background: #f8fafc;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 12px;
+            border-left: 5px solid #2563eb;
+            border-top: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .record h3 {
+            margin: 0 0 18px;
+            color: #1e40af;
+            font-size: 20px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .detail-item {
+            background: white;
+            padding: 13px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .detail-item strong {
+            display: block;
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .detail-item span {
+            color: #1e293b;
+            font-weight: bold;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            background: #dcfce7;
+            color: #15803d;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 18px;
+        }
+
+        .empty {
+            text-align: center;
+            background: #f8fafc;
+            padding: 35px 20px;
+            border-radius: 12px;
+            color: #64748b;
+            border: 1px dashed #cbd5e1;
+        }
+
+        .empty h3 {
+            color: #334155;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: #1e293b;
+            color: white;
+            padding: 13px 23px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 22px;
+            transition: background 0.2s;
+        }
+
+        .back-button:hover {
+            background: #334155;
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px 12px;
+            }
+
+            .header {
+                padding: 25px 15px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .history-section {
+                padding: 18px;
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .record {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Digital Voting System</h1>
+        <p>My Voting History</p>
+    </div>
+
+    <div class="history-section">
+
+        <h2 class="section-title">Your Voting Records</h2>
+
+        {% for record in voting_records %}
+
+            <div class="record">
+
+                <h3>{{ record.election.title }}</h3>
+
+                <div class="details">
+
+                    <div class="detail-item">
+                        <strong>Candidate</strong>
+                        <span>{{ record.candidate.name }}</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <strong>Party</strong>
+                        <span>{{ record.candidate.party_name }}</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <strong>Voting Date</strong>
+                        <span>{{ record.voted_at|date:"d-m-Y" }}</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <strong>Voting Time</strong>
+                        <span>{{ record.voted_at|time:"H:i" }}</span>
+                    </div>
+
+                </div>
+
+                <div class="status">
+                    ✓ Vote Successfully Recorded
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty">
+                <h3>No Voting Records Yet</h3>
+                <p>You have not voted in any elections yet.</p>
+            </div>
+
+        {% endfor %}
+
+        <a href="{% url 'accounts:voter_dashboard' %}" class="back-button">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+    <div class="footer">
+        Digital Voting System | Secure Voter Access
+    </div>
+
+</div>
+
+</body>
+</html>

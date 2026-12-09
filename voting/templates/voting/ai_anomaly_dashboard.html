@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Anomaly Monitoring | Digital Voting System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #172554, #2563eb);
+            color: white;
+            padding: 28px;
+            border-radius: 14px;
+        }
+
+        .header h1 {
+            margin: 0 0 10px;
+            font-size: 27px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #dbeafe;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            margin-top: 22px;
+            border-radius: 13px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+
+        h2 {
+            color: #1e293b;
+            font-size: 20px;
+            margin-top: 0;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: end;
+            gap: 15px;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 9px;
+            font-size: 14px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: white;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .summary-card {
+            background: #eff6ff;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #dbeafe;
+        }
+
+        .summary-card h3 {
+            margin: 0 0 12px;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .summary-card p {
+            margin: 0;
+            font-size: 25px;
+            font-weight: bold;
+            color: #1d4ed8;
+            overflow-wrap: anywhere;
+        }
+
+        .warning {
+            color: #b45309;
+            background: #fff7ed;
+            padding: 14px;
+            border-radius: 8px;
+            border-left: 4px solid #f59e0b;
+            line-height: 1.6;
+        }
+
+        .success {
+            color: #15803d;
+            background: #f0fdf4;
+            padding: 14px;
+            border-radius: 8px;
+            border-left: 4px solid #16a34a;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e40af;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 18px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            background: #1d4ed8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px 10px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 21px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <h1>AI Voting Anomaly Detection</h1>
+        <p>Intelligent monitoring of unusual voting activity using machine learning.</p>
+    </header>
+
+    <section class="panel">
+        <h2>Election Analysis</h2>
+
+        <form method="GET">
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="election">Select Election</label>
+
+                    <select name="election" id="election" required>
+                        {% for election in elections %}
+                            <option value="{{ election.id }}"
+                                {% if selected_election.id == election.id %}selected{% endif %}>
+                                {{ election.title }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit">Analyse Election</button>
+
+            </div>
+        </form>
+    </section>
+
+    {% if analysis %}
+
+        <section class="panel">
+            <h2>Analysis Summary</h2>
+
+            <p>
+                <strong>Election:</strong>
+                {{ selected_election.title }}
+            </p>
+
+            <div class="summary-grid">
+
+                <div class="summary-card">
+                    <h3>Total Votes</h3>
+                    <p>{{ analysis.total_votes }}</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Analysis Status</h3>
+                    <p>{{ analysis.status }}</p>
+                </div>
+
+            </div>
+
+            {% if analysis.status == "insufficient_data" %}
+
+                <p class="warning">
+                    {{ analysis.message }}
+                </p>
+
+            {% else %}
+
+                <p class="success">
+                    Analysis completed successfully.
+                </p>
+
+            {% endif %}
+        </section>
+
+        {% if analysis.status == "completed" %}
+
+            <section class="panel">
+                <h2>Unusual Voting Activity</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time Window</th>
+                                <th>Vote Count</th>
+                                <th>Anomaly Score</th>
+                                <th>Review Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for item in analysis.anomalies %}
+                                <tr>
+                                    <td>{{ item.window_start }}</td>
+                                    <td>{{ item.vote_count }}</td>
+                                    <td>{{ item.anomaly_score }}</td>
+                                    <td>{{ item.status }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="4">
+                                        No unusual intervals were flagged.
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        {% endif %}
+
+    {% endif %}
+
+    <section class="panel">
+        <p class="warning">
+            <strong>Important:</strong>
+            Anomaly flags indicate unusual voting patterns only.
+            They are not proof of fraudulent voting.
+            Admin review is required before drawing conclusions.
+        </p>
+    </section>
+
+    <a class="back-link" href="{% url 'voting:admin_dashboard' %}">
+        ← Back to Admin Dashboard
+    </a>
+
+    <footer>
+        Digital Voting System | AI Monitoring Module
+    </footer>
+
+</div>
+
+</body>
+</html>

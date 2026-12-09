@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Voters | Digital Voting System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #172554, #2563eb);
+            color: white;
+            padding: 25px;
+            border-radius: 13px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+            font-size: 26px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #dbeafe;
+        }
+
+        .table-container {
+            background: white;
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 13px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e40af;
+            font-weight: 700;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .approved {
+            display: inline-block;
+            color: #15803d;
+            background: #dcfce7;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .pending {
+            display: inline-block;
+            color: #c2410c;
+            background: #ffedd5;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        button {
+            padding: 9px 15px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+            transition: opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .approve-btn {
+            background: #16a34a;
+        }
+
+        .reject-btn {
+            background: #dc2626;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 18px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            background: #1d4ed8;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #64748b;
+            padding: 25px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 21px;
+            }
+
+            .table-container {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <h1>Manage Registered Voters</h1>
+        <p>Review voter information and manage eligibility approvals.</p>
+    </header>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Voter ID</th>
+                    <th>Eligibility Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for voter in voters %}
+                <tr>
+                    <td>{{ voter.user.username }}</td>
+                    <td>{{ voter.user.email }}</td>
+                    <td>{{ voter.voter_id }}</td>
+
+                    <td>
+                        {% if voter.is_eligible %}
+                            <span class="approved">Approved</span>
+                        {% else %}
+                            <span class="pending">Pending Approval</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if voter.is_eligible %}
+                            <form method="post" action="{% url 'voting:update_voter_status' voter.id %}">
+                                {% csrf_token %}
+                                <button class="reject-btn" type="submit"
+                                        name="action" value="reject">
+                                    Reject
+                                </button>
+                            </form>
+                        {% else %}
+                            <form method="post" action="{% url 'voting:update_voter_status' voter.id %}">
+                                {% csrf_token %}
+                                <button class="approve-btn" type="submit"
+                                        name="action" value="approve">
+                                    Approve
+                                </button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty-message">
+                        No registered voters found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+    <a class="back-link" href="/voting/admin-dashboard/">
+        ← Back to Admin Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

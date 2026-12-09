@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Elections | Digital Voting System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #172554, #2563eb);
+            color: white;
+            padding: 25px;
+            border-radius: 13px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+            font-size: 26px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #dbeafe;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 13px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 950px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e40af;
+            font-weight: 700;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .status {
+            display: inline-block;
+            font-weight: bold;
+            font-size: 12px;
+            padding: 7px 12px;
+            border-radius: 20px;
+        }
+
+        .DRAFT {
+            color: #c2410c;
+            background: #ffedd5;
+        }
+
+        .ACTIVE {
+            color: #15803d;
+            background: #dcfce7;
+        }
+
+        .CLOSED {
+            color: #b91c1c;
+            background: #fee2e2;
+        }
+
+        button {
+            padding: 9px 13px;
+            cursor: pointer;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+            transition: opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .activate-btn {
+            background: #16a34a;
+        }
+
+        .close-btn {
+            background: #dc2626;
+        }
+
+        .draft-btn {
+            background: #64748b;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 18px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            background: #1d4ed8;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .table-container {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <h1>Manage Elections</h1>
+        <p>Monitor election details and manage election status.</p>
+    </header>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Election ID</th>
+                    <th>Election Title</th>
+                    <th>Description</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for election in elections %}
+                <tr>
+                    <td>{{ election.id }}</td>
+                    <td>{{ election.title }}</td>
+                    <td>{{ election.description }}</td>
+                    <td>{{ election.start_date }}</td>
+                    <td>{{ election.end_date }}</td>
+
+                    <td>
+                        <span class="status {{ election.status }}">
+                            {{ election.status }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {% if election.status == "DRAFT" %}
+                            <form method="post" action="{% url 'voting:update_election_status' election.id %}">
+                                {% csrf_token %}
+                                <button class="activate-btn" type="submit"
+                                        name="action" value="activate">
+                                    Activate
+                                </button>
+                            </form>
+
+                        {% elif election.status == "ACTIVE" %}
+                            <form method="post" action="{% url 'voting:update_election_status' election.id %}">
+                                {% csrf_token %}
+                                <button class="close-btn" type="submit"
+                                        name="action" value="close">
+                                    Close Election
+                                </button>
+                            </form>
+
+                        {% else %}
+                            <form method="post" action="{% url 'voting:update_election_status' election.id %}">
+                                {% csrf_token %}
+                                <button class="draft-btn" type="submit"
+                                        name="action" value="draft">
+                                    Move to Draft
+                                </button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="empty-message">
+                        No elections found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+    <a class="back-link" href="/voting/admin-dashboard/">
+        ← Back to Admin Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
